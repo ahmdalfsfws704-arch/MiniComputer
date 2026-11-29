@@ -5,50 +5,79 @@ import java.util.Scanner;
 public class MiniComputer {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
+
         System.out.println("===== MiniComputer Phase 1 =====");
-        System.out.println("1. Use default computer");
-        System.out.println("2. Create custom computer");
-        int setup = readInt(input);
-        while (setup != 1 && setup != 2) {
-            System.out.println("Enter 1 or 2:");
-            setup = readInt(input);
-        }
+        int setup;
+        do {
+            System.out.println("1. Use default computer");
+            System.out.println("2. Create custom computer");
+            while (!input.hasNextInt()) {
+                System.out.println("Enter an integer number:");
+                input.nextLine();
+            }
+            setup = input.nextInt();
+            input.nextLine();
+        } while (setup != 1 && setup != 2);
 
         CPU cpu1;
         Ram ram1;
         Storage storage1;
         String name;
+
         if (setup == 2) {
             System.out.print("Computer name: ");
             name = input.nextLine();
+
             System.out.print("CPU model: ");
             String model = input.nextLine();
-            System.out.print("Number of cores: ");
-            int cores = readInt(input);
-            while (cores <= 0) {
-                System.out.println("Enter a positive number of cores:");
-                cores = readInt(input);
-            }
-            System.out.print("Clock speed in GHz: ");
-            double speed = readDouble(input);
-            while (!(speed > 0 && speed <= Double.MAX_VALUE)) {
-                System.out.println("Enter a positive clock speed:");
-                speed = readDouble(input);
-            }
-            System.out.print("RAM capacity in GB: ");
-            int ramSize = readInt(input);
-            while (ramSize <= 0) {
-                System.out.println("Enter a positive RAM capacity:");
-                ramSize = readInt(input);
-            }
+
+            int cores;
+            do {
+                System.out.print("Number of cores: ");
+                while (!input.hasNextInt()) {
+                    System.out.println("Enter an integer number:");
+                    input.nextLine();
+                }
+                cores = input.nextInt();
+                input.nextLine();
+            } while (cores <= 0);
+
+            double speed;
+            do {
+                System.out.print("Clock speed in GHz: ");
+                while (!input.hasNextDouble()) {
+                    System.out.println("Enter a number:");
+                    input.nextLine();
+                }
+                speed = input.nextDouble();
+                input.nextLine();
+            } while (!(speed > 0 && speed <= Double.MAX_VALUE));
+
+            int ramSize;
+            do {
+                System.out.print("RAM capacity in GB: ");
+                while (!input.hasNextInt()) {
+                    System.out.println("Enter an integer number:");
+                    input.nextLine();
+                }
+                ramSize = input.nextInt();
+                input.nextLine();
+            } while (ramSize <= 0);
+
             System.out.print("Storage name: ");
             String storageName = input.nextLine();
-            System.out.print("Storage capacity in GB: ");
-            int storageSize = readInt(input);
-            while (storageSize <= 0) {
-                System.out.println("Enter a positive storage capacity:");
-                storageSize = readInt(input);
-            }
+
+            int storageSize;
+            do {
+                System.out.print("Storage capacity in GB: ");
+                while (!input.hasNextInt()) {
+                    System.out.println("Enter an integer number:");
+                    input.nextLine();
+                }
+                storageSize = input.nextInt();
+                input.nextLine();
+            } while (storageSize <= 0);
+
             cpu1 = new CPU(model, cores, speed);
             ram1 = new Ram(ramSize);
             storage1 = new Storage(storageName, storageSize);
@@ -60,8 +89,10 @@ public class MiniComputer {
         }
 
         Computer pc = new Computer(name, cpu1, ram1, storage1);
-        int choice = -1;
-        while (choice != 0) {
+
+        int choice;
+        int amount;
+        do {
             System.out.println("\n===== Main Menu =====");
             System.out.println("1. Power on");
             System.out.println("2. Shut down");
@@ -75,74 +106,105 @@ public class MiniComputer {
             System.out.println("10. Display power status");
             System.out.println("0. Exit");
             System.out.print("Enter your choice: ");
-            choice = readInt(input);
 
-            if (choice == 1) {
-                pc.powerOn();
-                pc.displayPowerStatus();
-            } else if (choice == 2) {
-                pc.shutDown();
-                pc.displayPowerStatus();
-            } else if (choice == 3) {
-                pc.displaySpecifications();
-            } else if (choice == 4) {
-                pc.getRam().displaySpecifications();
-            } else if (choice == 5) {
-                System.out.print("Memory to allocate in GB: ");
-                int amount = readInt(input);
-                if (pc.getRam().allocateMemory(amount))
-                    System.out.println("Memory allocated.");
-                else
-                    System.out.println("Invalid amount or not enough memory.");
-            } else if (choice == 6) {
-                System.out.print("Memory to release in GB: ");
-                int amount = readInt(input);
-                if (pc.getRam().releaseMemory(amount))
-                    System.out.println("Memory released.");
-                else
-                    System.out.println("Invalid amount to release.");
-            } else if (choice == 7) {
-                pc.getStorage().displaySpecifications();
-            } else if (choice == 8) {
-                System.out.print("Data size in GB: ");
-                int amount = readInt(input);
-                if (pc.getStorage().storeData(amount))
-                    System.out.println("Data stored.");
-                else
-                    System.out.println("Invalid amount or not enough storage.");
-            } else if (choice == 9) {
-                System.out.print("Data size to remove in GB: ");
-                int amount = readInt(input);
-                if (pc.getStorage().removeData(amount))
-                    System.out.println("Data removed.");
-                else
-                    System.out.println("Invalid amount to remove.");
-            } else if (choice == 10) {
-                pc.displayPowerStatus();
-            } else if (choice != 0) {
-                System.out.println("Invalid choice.");
+            while (!input.hasNextInt()) {
+                System.out.println("Enter an integer number:");
+                input.nextLine();
             }
-        }
+            choice = input.nextInt();
+            input.nextLine();
+
+            switch (choice) {
+                case 1:
+                    pc.powerOn();
+                    pc.displayPowerStatus();
+                    break;
+
+                case 2:
+                    pc.shutDown();
+                    pc.displayPowerStatus();
+                    break;
+
+                case 3:
+                    pc.displaySpecifications();
+                    break;
+
+                case 4:
+                    pc.getRam().displaySpecifications();
+                    break;
+
+                case 5:
+                    System.out.print("Memory to allocate in GB: ");
+                    while (!input.hasNextInt()) {
+                        System.out.println("Enter an integer number:");
+                        input.nextLine();
+                    }
+                    amount = input.nextInt();
+                    input.nextLine();
+                    if (pc.getRam().allocateMemory(amount))
+                        System.out.println("Memory allocated.");
+                    else
+                        System.out.println("Invalid amount or not enough memory.");
+                    break;
+
+                case 6:
+                    System.out.print("Memory to release in GB: ");
+                    while (!input.hasNextInt()) {
+                        System.out.println("Enter an integer number:");
+                        input.nextLine();
+                    }
+                    amount = input.nextInt();
+                    input.nextLine();
+                    if (pc.getRam().releaseMemory(amount))
+                        System.out.println("Memory released.");
+                    else
+                        System.out.println("Invalid amount to release.");
+                    break;
+
+                case 7:
+                    pc.getStorage().displaySpecifications();
+                    break;
+
+                case 8:
+                    System.out.print("Data size in GB: ");
+                    while (!input.hasNextInt()) {
+                        System.out.println("Enter an integer number:");
+                        input.nextLine();
+                    }
+                    amount = input.nextInt();
+                    input.nextLine();
+                    if (pc.getStorage().storeData(amount))
+                        System.out.println("Data stored.");
+                    else
+                        System.out.println("Invalid amount or not enough storage.");
+                    break;
+
+                case 9:
+                    System.out.print("Data size to remove in GB: ");
+                    while (!input.hasNextInt()) {
+                        System.out.println("Enter an integer number:");
+                        input.nextLine();
+                    }
+                    amount = input.nextInt();
+                    input.nextLine();
+                    if (pc.getStorage().removeData(amount))
+                        System.out.println("Data removed.");
+                    else
+                        System.out.println("Invalid amount to remove.");
+                    break;
+
+                case 10:
+                    pc.displayPowerStatus();
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        } while (choice != 0);
+
         input.close();
-    }
-
-    private static int readInt(Scanner input) {
-        while (!input.hasNextInt()) {
-            System.out.println("Enter an integer number:");
-            input.nextLine();
-        }
-        int number = input.nextInt();
-        input.nextLine();
-        return number;
-    }
-
-    private static double readDouble(Scanner input) {
-        while (!input.hasNextDouble()) {
-            System.out.println("Enter a number:");
-            input.nextLine();
-        }
-        double number = input.nextDouble();
-        input.nextLine();
-        return number;
     }
 }
