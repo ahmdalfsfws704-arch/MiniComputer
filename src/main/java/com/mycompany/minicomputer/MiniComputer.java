@@ -21,7 +21,7 @@ public class MiniComputer {
             name = "My Computer";
             cpu1 = new CPU("Intel Core i7", 8, 3.5);
             ram1 = new Ram(16);
-            storage1 = new Storage("SSD", 512);
+            storage1 = new SSD("SSD", 512);
         } else {
             input.nextLine();
             System.out.println("Enter computer name:");
@@ -57,7 +57,8 @@ public class MiniComputer {
             }
             cpu1 = new CPU(model, cores, speed);
             ram1 = new Ram(ramSize);
-            storage1 = new Storage(storageName, storageSize);
+            storage1 = storageName.equalsIgnoreCase("HDD")
+                    ? new HDD(storageName, storageSize) : new SSD(storageName, storageSize);
         }
 
         Computer pc = new Computer(name, cpu1, ram1, storage1);
