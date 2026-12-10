@@ -1,11 +1,14 @@
 package com.mycompany.minicomputer;
 
+import java.util.ArrayList;
+
 public class Computer {
     private String name;
     private CPU cpu;
     private Ram ram;
     private Storage storage;
     private boolean poweredOn;
+    private ArrayList<Connectable> devices = new ArrayList<>();
 
     public Computer(String name, CPU cpu, Ram ram, Storage storage) {
         this.name = name;
@@ -50,11 +53,66 @@ public class Computer {
             System.out.println("Power: OFF");
     }
 
+    public boolean replaceCPU(CPU newCPU) {
+        if (poweredOn || newCPU == null)
+            return false;
+        cpu = newCPU;
+        return true;
+    }
+
+    public boolean replaceRam(Ram newRam) {
+        if (poweredOn || newRam == null)
+            return false;
+        ram = newRam;
+        return true;
+    }
+
+    public boolean replaceStorage(Storage newStorage) {
+        if (poweredOn || newStorage == null)
+            return false;
+        storage = newStorage;
+        return true;
+    }
+
+    public boolean connectDevice(Connectable device) {
+        if (device == null || device.isConnected()
+                || device.getName() == null || device.getName().trim().isEmpty())
+            return false;
+        for (Connectable existing : devices) {
+            if (existing.getName().equalsIgnoreCase(device.getName()))
+                return false;
+        }
+        device.connect();
+        devices.add(device);
+        return true;
+    }
+
+    public boolean disconnectDevice(String name) {
+        for (int i = 0; i < devices.size(); i++) {
+            Connectable device = devices.get(i);
+            if (device.getName().equalsIgnoreCase(name)) {
+                device.disconnect();
+                devices.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void displayConnectedDevices() {
+        System.out.println("===== Connected Devices =====");
+        if (devices.isEmpty())
+            System.out.println("No devices connected.");
+        for (Connectable device : devices)
+            device.displayInfo();
+    }
+
     public void displaySpecifications() {
         System.out.println("Computer: " + name);
         displayPowerStatus();
         cpu.displaySpecifications();
         ram.displaySpecifications();
         storage.displaySpecifications();
+        displayConnectedDevices();
     }
 }
