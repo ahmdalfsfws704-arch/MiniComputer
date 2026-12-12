@@ -42,94 +42,69 @@ public class MiniComputer {
                 System.out.println("Enter CPU model:");
                 model = input.nextLine();
             }
-            System.out.println("Enter number of cores:");
-            while (!input.hasNextInt()) {
+            int cores;
+            do {
+                System.out.println("Enter number of cores:");
+                if (input.hasNextInt())
+                    cores = input.nextInt();
+                else
+                    cores = 0;
                 input.nextLine();
-                System.out.println("Enter a whole number:");
-            }
-            int cores = input.nextInt();
-            input.nextLine();
-            while (cores <= 0) {
-                System.out.println("Enter a positive value:");
-                while (!input.hasNextInt()) {
-                    input.nextLine();
-                    System.out.println("Enter a whole number:");
-                }
-                cores = input.nextInt();
+                if (cores <= 0)
+                    System.out.println("Enter a positive value.");
+            } while (cores <= 0);
+            double speed;
+            do {
+                System.out.println("Enter clock speed in GHz:");
+                if (input.hasNextDouble())
+                    speed = input.nextDouble();
+                else
+                    speed = 0;
                 input.nextLine();
-            }
-            System.out.println("Enter clock speed in GHz:");
-            while (!input.hasNextDouble()) {
-                input.nextLine();
-                System.out.println("Enter a number:");
-            }
-            double speed = input.nextDouble();
-            input.nextLine();
-            while (!(speed > 0 && speed <= Double.MAX_VALUE)) {
-                System.out.println("Enter a positive speed:");
-                while (!input.hasNextDouble()) {
-                    input.nextLine();
-                    System.out.println("Enter a number:");
-                }
-                speed = input.nextDouble();
-                input.nextLine();
-            }
+                if (!(speed > 0 && speed <= Double.MAX_VALUE))
+                    System.out.println("Enter a positive speed.");
+            } while (!(speed > 0 && speed <= Double.MAX_VALUE));
             cpu1 = new CPU(model, cores, speed);
-            System.out.println("Enter RAM capacity in GB:");
-            while (!input.hasNextInt()) {
+            int ramSize;
+            do {
+                System.out.println("Enter RAM capacity in GB:");
+                if (input.hasNextInt())
+                    ramSize = input.nextInt();
+                else
+                    ramSize = 0;
                 input.nextLine();
-                System.out.println("Enter a whole number:");
-            }
-            int ramSize = input.nextInt();
-            input.nextLine();
-            while (ramSize <= 0) {
-                System.out.println("Enter a positive value:");
-                while (!input.hasNextInt()) {
-                    input.nextLine();
-                    System.out.println("Enter a whole number:");
-                }
-                ramSize = input.nextInt();
-                input.nextLine();
-            }
+                if (ramSize <= 0)
+                    System.out.println("Enter a positive value.");
+            } while (ramSize <= 0);
             ram1 = new Ram(ramSize);
-            System.out.println("Storage type: 1. HDD  2. SSD");
-            while (!input.hasNextInt()) {
-                input.nextLine();
-                System.out.println("Enter a whole number:");
-            }
-            int type = input.nextInt();
-            input.nextLine();
-            while (type != 1 && type != 2) {
+            int type;
+            do {
                 System.out.println("Storage type: 1. HDD  2. SSD");
-                while (!input.hasNextInt()) {
-                    input.nextLine();
-                    System.out.println("Enter a whole number:");
-                }
-                type = input.nextInt();
+                if (input.hasNextInt())
+                    type = input.nextInt();
+                else
+                    type = 0;
                 input.nextLine();
-            }
+                if (type != 1 && type != 2)
+                    System.out.println("Invalid choice.");
+            } while (type != 1 && type != 2);
             System.out.println("Enter storage name:");
             String storageName = input.nextLine();
             while (storageName.trim().equals("")) {
                 System.out.println("Enter storage name:");
                 storageName = input.nextLine();
             }
-            System.out.println("Enter storage capacity in GB:");
-            while (!input.hasNextInt()) {
+            int storageSize;
+            do {
+                System.out.println("Enter storage capacity in GB:");
+                if (input.hasNextInt())
+                    storageSize = input.nextInt();
+                else
+                    storageSize = 0;
                 input.nextLine();
-                System.out.println("Enter a whole number:");
-            }
-            int storageSize = input.nextInt();
-            input.nextLine();
-            while (storageSize <= 0) {
-                System.out.println("Enter a positive value:");
-                while (!input.hasNextInt()) {
-                    input.nextLine();
-                    System.out.println("Enter a whole number:");
-                }
-                storageSize = input.nextInt();
-                input.nextLine();
-            }
+                if (storageSize <= 0)
+                    System.out.println("Enter a positive value.");
+            } while (storageSize <= 0);
             if (type == 1)
                 storage1 = new HDD(storageName, storageSize);
             else
@@ -262,38 +237,28 @@ public class MiniComputer {
                             System.out.println("Enter CPU model:");
                             model = input.nextLine();
                         }
-                        System.out.println("Enter number of cores:");
-                        while (!input.hasNextInt()) {
+                        int cores;
+                        do {
+                            System.out.println("Enter number of cores:");
+                            if (input.hasNextInt())
+                                cores = input.nextInt();
+                            else
+                                cores = 0;
                             input.nextLine();
-                            System.out.println("Enter a whole number:");
-                        }
-                        int cores = input.nextInt();
-                        input.nextLine();
-                        while (cores <= 0) {
-                            System.out.println("Enter a positive value:");
-                            while (!input.hasNextInt()) {
-                                input.nextLine();
-                                System.out.println("Enter a whole number:");
-                            }
-                            cores = input.nextInt();
+                            if (cores <= 0)
+                                System.out.println("Enter a positive value.");
+                        } while (cores <= 0);
+                        double speed;
+                        do {
+                            System.out.println("Enter clock speed in GHz:");
+                            if (input.hasNextDouble())
+                                speed = input.nextDouble();
+                            else
+                                speed = 0;
                             input.nextLine();
-                        }
-                        System.out.println("Enter clock speed in GHz:");
-                        while (!input.hasNextDouble()) {
-                            input.nextLine();
-                            System.out.println("Enter a number:");
-                        }
-                        double speed = input.nextDouble();
-                        input.nextLine();
-                        while (!(speed > 0 && speed <= Double.MAX_VALUE)) {
-                            System.out.println("Enter a positive speed:");
-                            while (!input.hasNextDouble()) {
-                                input.nextLine();
-                                System.out.println("Enter a number:");
-                            }
-                            speed = input.nextDouble();
-                            input.nextLine();
-                        }
+                            if (!(speed > 0 && speed <= Double.MAX_VALUE))
+                                System.out.println("Enter a positive speed.");
+                        } while (!(speed > 0 && speed <= Double.MAX_VALUE));
                         CPU newCPU = new CPU(model, cores, speed);
                         if (pc.replaceCPU(newCPU))
                             System.out.println("CPU replaced.");
@@ -305,22 +270,17 @@ public class MiniComputer {
                     if (pc.isPoweredOn()) {
                         System.out.println("Shut down the computer first.");
                     } else {
-                        System.out.println("Enter new RAM capacity in GB:");
-                        while (!input.hasNextInt()) {
+                        int size;
+                        do {
+                            System.out.println("Enter new RAM capacity in GB:");
+                            if (input.hasNextInt())
+                                size = input.nextInt();
+                            else
+                                size = 0;
                             input.nextLine();
-                            System.out.println("Enter a whole number:");
-                        }
-                        int size = input.nextInt();
-                        input.nextLine();
-                        while (size <= 0) {
-                            System.out.println("Enter a positive value:");
-                            while (!input.hasNextInt()) {
-                                input.nextLine();
-                                System.out.println("Enter a whole number:");
-                            }
-                            size = input.nextInt();
-                            input.nextLine();
-                        }
+                            if (size <= 0)
+                                System.out.println("Enter a positive value.");
+                        } while (size <= 0);
                         Ram newRam = new Ram(size);
                         if (pc.replaceRam(newRam))
                             System.out.println("RAM replaced.");
@@ -332,44 +292,34 @@ public class MiniComputer {
                     if (pc.isPoweredOn()) {
                         System.out.println("Shut down the computer first.");
                     } else {
-                        System.out.println("Storage type: 1. HDD  2. SSD");
-                        while (!input.hasNextInt()) {
-                            input.nextLine();
-                            System.out.println("Enter a whole number:");
-                        }
-                        int type = input.nextInt();
-                        input.nextLine();
-                        while (type != 1 && type != 2) {
+                        int type;
+                        do {
                             System.out.println("Storage type: 1. HDD  2. SSD");
-                            while (!input.hasNextInt()) {
-                                input.nextLine();
-                                System.out.println("Enter a whole number:");
-                            }
-                            type = input.nextInt();
+                            if (input.hasNextInt())
+                                type = input.nextInt();
+                            else
+                                type = 0;
                             input.nextLine();
-                        }
+                            if (type != 1 && type != 2)
+                                System.out.println("Invalid choice.");
+                        } while (type != 1 && type != 2);
                         System.out.println("Enter storage name:");
                         String storageName = input.nextLine();
                         while (storageName.trim().equals("")) {
                             System.out.println("Enter storage name:");
                             storageName = input.nextLine();
                         }
-                        System.out.println("Enter storage capacity in GB:");
-                        while (!input.hasNextInt()) {
+                        int storageSize;
+                        do {
+                            System.out.println("Enter storage capacity in GB:");
+                            if (input.hasNextInt())
+                                storageSize = input.nextInt();
+                            else
+                                storageSize = 0;
                             input.nextLine();
-                            System.out.println("Enter a whole number:");
-                        }
-                        int storageSize = input.nextInt();
-                        input.nextLine();
-                        while (storageSize <= 0) {
-                            System.out.println("Enter a positive value:");
-                            while (!input.hasNextInt()) {
-                                input.nextLine();
-                                System.out.println("Enter a whole number:");
-                            }
-                            storageSize = input.nextInt();
-                            input.nextLine();
-                        }
+                            if (storageSize <= 0)
+                                System.out.println("Enter a positive value.");
+                        } while (storageSize <= 0);
                         Storage newStorage;
                         if (type == 1)
                             newStorage = new HDD(storageName, storageSize);
@@ -382,22 +332,17 @@ public class MiniComputer {
                     }
                     break;
                 case 15: {
-                    System.out.println("Device type: 1. Keyboard  2. Printer");
-                    while (!input.hasNextInt()) {
-                        input.nextLine();
-                        System.out.println("Enter a whole number:");
-                    }
-                    int type = input.nextInt();
-                    input.nextLine();
-                    while (type != 1 && type != 2) {
+                    int type;
+                    do {
                         System.out.println("Device type: 1. Keyboard  2. Printer");
-                        while (!input.hasNextInt()) {
-                            input.nextLine();
-                            System.out.println("Enter a whole number:");
-                        }
-                        type = input.nextInt();
+                        if (input.hasNextInt())
+                            type = input.nextInt();
+                        else
+                            type = 0;
                         input.nextLine();
-                    }
+                        if (type != 1 && type != 2)
+                            System.out.println("Invalid choice.");
+                    } while (type != 1 && type != 2);
                     System.out.println("Enter device name:");
                     String deviceName = input.nextLine();
                     while (deviceName.trim().equals("")) {
