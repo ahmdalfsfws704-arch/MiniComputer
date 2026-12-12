@@ -8,7 +8,7 @@ public class Computer {
     private Ram ram;
     private Storage storage;
     private boolean poweredOn;
-    private ArrayList<Connectable> devices = new ArrayList<>();
+    private ArrayList<Connectable> devices;
 
     public Computer(String name, CPU cpu, Ram ram, Storage storage) {
         this.name = name;
@@ -16,6 +16,7 @@ public class Computer {
         this.ram = ram;
         this.storage = storage;
         poweredOn = false;
+        devices = new ArrayList<>();
     }
 
     public String getName() {
@@ -75,8 +76,9 @@ public class Computer {
     }
 
     public boolean connectDevice(Connectable device) {
-        if (device == null || device.isConnected()
-                || device.getName() == null || device.getName().trim().isEmpty())
+        if (device == null || device.isConnected())
+            return false;
+        if (device.getName() == null || device.getName().trim().isEmpty())
             return false;
         for (Connectable existing : devices) {
             if (existing.getName().equalsIgnoreCase(device.getName()))

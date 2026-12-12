@@ -37,6 +37,9 @@ public class Printer implements Connectable {
 
     @Override
     public void displayInfo() {
-        System.out.println("Printer: " + name + " - " + (connected ? "Connected" : "Disconnected"));
+        if (connected)
+            System.out.println("Printer: " + name + " - Connected");
+        else
+            System.out.println("Printer: " + name + " - Disconnected");
     }
 }

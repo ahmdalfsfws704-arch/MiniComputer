@@ -14,12 +14,15 @@ public class MiniComputer {
 
         Computer pc;
         if (setup == 1) {
-            pc = new Computer("My Computer", new CPU("Intel Core i7", 8, 3.5),
-                    new Ram(16), new SSD("SSD", 512));
+            CPU cpu = new CPU("Intel Core i7", 8, 3.5);
+            Ram ram = new Ram(16);
+            Storage storage = new SSD("SSD", 512);
+            pc = new Computer("My Computer", cpu, ram, storage);
         } else {
             String name = readName(input, "Enter computer name:");
             CPU cpu = createCPU(input);
-            Ram ram = new Ram(readPositiveInt(input, "Enter RAM capacity in GB:"));
+            int ramSize = readPositiveInt(input, "Enter RAM capacity in GB:");
+            Ram ram = new Ram(ramSize);
             Storage storage = createStorage(input);
             pc = new Computer(name, cpu, ram, storage);
         }
@@ -46,56 +49,82 @@ public class MiniComputer {
                     break;
                 case 5:
                     amount = readInt(input, "Enter memory to allocate in GB:");
-                    showResult(pc.getRam().allocateMemory(amount),
-                            "Memory allocated.", "Invalid amount or not enough memory.");
+                    if (pc.getRam().allocateMemory(amount))
+                        System.out.println("Memory allocated.");
+                    else
+                        System.out.println("Invalid amount or not enough memory.");
                     break;
                 case 6:
                     amount = readInt(input, "Enter memory to release in GB:");
-                    showResult(pc.getRam().releaseMemory(amount),
-                            "Memory released.", "Invalid amount to release.");
+                    if (pc.getRam().releaseMemory(amount))
+                        System.out.println("Memory released.");
+                    else
+                        System.out.println("Invalid amount to release.");
                     break;
                 case 7:
                     pc.getStorage().displaySpecifications();
                     break;
                 case 8:
                     amount = readInt(input, "Enter data size to write in GB:");
-                    showResult(pc.getStorage().writeData(amount),
-                            "Data stored.", "Invalid amount or not enough storage.");
+                    if (pc.getStorage().writeData(amount))
+                        System.out.println("Data stored.");
+                    else
+                        System.out.println("Invalid amount or not enough storage.");
                     break;
                 case 9:
                     amount = readInt(input, "Enter data size to remove in GB:");
-                    showResult(pc.getStorage().removeData(amount),
-                            "Data removed.", "Invalid amount to remove.");
+                    if (pc.getStorage().removeData(amount))
+                        System.out.println("Data removed.");
+                    else
+                        System.out.println("Invalid amount to remove.");
                     break;
                 case 10:
                     pc.displayPowerStatus();
                     break;
                 case 11:
                     amount = readInt(input, "Enter data size to read in GB:");
-                    showResult(pc.getStorage().readData(amount),
-                            "Data read.", "Invalid amount or not enough stored data.");
+                    if (pc.getStorage().readData(amount))
+                        System.out.println("Data read.");
+                    else
+                        System.out.println("Invalid amount or not enough stored data.");
                     break;
                 case 12:
-                    if (canUpgrade(pc))
-                        showResult(pc.replaceCPU(createCPU(input)),
-                                "CPU replaced.", "Replacement failed.");
+                    if (canUpgrade(pc)) {
+                        CPU newCPU = createCPU(input);
+                        if (pc.replaceCPU(newCPU))
+                            System.out.println("CPU replaced.");
+                        else
+                            System.out.println("Replacement failed.");
+                    }
                     break;
                 case 13:
-                    if (canUpgrade(pc))
-                        showResult(pc.replaceRam(new Ram(readPositiveInt(input, "Enter new RAM capacity in GB:"))),
-                                "RAM replaced.", "Replacement failed.");
+                    if (canUpgrade(pc)) {
+                        int size = readPositiveInt(input, "Enter new RAM capacity in GB:");
+                        Ram newRam = new Ram(size);
+                        if (pc.replaceRam(newRam))
+                            System.out.println("RAM replaced.");
+                        else
+                            System.out.println("Replacement failed.");
+                    }
                     break;
                 case 14:
-                    if (canUpgrade(pc))
-                        showResult(pc.replaceStorage(createStorage(input)),
-                                "Storage replaced. Old data is not transferred.", "Replacement failed.");
+                    if (canUpgrade(pc)) {
+                        Storage newStorage = createStorage(input);
+                        if (pc.replaceStorage(newStorage))
+                            System.out.println("Storage replaced. Old data is not transferred.");
+                        else
+                            System.out.println("Replacement failed.");
+                    }
                     break;
                 case 15:
                     connectPeripheral(input, pc);
                     break;
                 case 16:
-                    showResult(pc.disconnectDevice(readName(input, "Enter connected device name:")),
-                            "Device disconnected.", "Device not found.");
+                    String deviceName = readName(input, "Enter connected device name:");
+                    if (pc.disconnectDevice(deviceName))
+                        System.out.println("Device disconnected.");
+                    else
+                        System.out.println("Device not found.");
                     break;
                 case 17:
                     pc.displayConnectedDevices();
@@ -174,7 +203,10 @@ public class MiniComputer {
             device = new Keyboard(name);
         else
             device = new Printer(name);
-        showResult(pc.connectDevice(device), "Device connected.", "Invalid or duplicate device.");
+        if (pc.connectDevice(device))
+            System.out.println("Device connected.");
+        else
+            System.out.println("Invalid or duplicate device.");
     }
 
     private static boolean canUpgrade(Computer pc) {
@@ -183,10 +215,6 @@ public class MiniComputer {
             return false;
         }
         return true;
-    }
-
-    private static void showResult(boolean success, String good, String bad) {
-        System.out.println(success ? good : bad);
     }
 
     private static int readInt(Scanner input, String prompt) {

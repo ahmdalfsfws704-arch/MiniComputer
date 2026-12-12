@@ -19,17 +19,16 @@ public class HDD extends Storage {
     public boolean readData(int amount) {
         if (amount <= 0 || amount > getUsedCapacity())
             return false;
-        System.out.printf("HDD read: %d GB in %.2f simulated seconds%n",
-                amount, amount * 1024.0 / getReadSpeed());
+        System.out.println("HDD reading " + amount + " GB at " + getReadSpeed() + " MB/s");
         return true;
     }
 
     @Override
     public boolean writeData(int amount) {
-        if (!reserveCapacity(amount))
-            return false;
-        System.out.printf("HDD write: %d GB in %.2f simulated seconds%n",
-                amount, amount * 1024.0 / getWriteSpeed());
-        return true;
+        if (storeData(amount)) {
+            System.out.println("HDD writing " + amount + " GB at " + getWriteSpeed() + " MB/s");
+            return true;
+        }
+        return false;
     }
 }

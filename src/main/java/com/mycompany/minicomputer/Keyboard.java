@@ -37,6 +37,9 @@ public class Keyboard implements Connectable {
 
     @Override
     public void displayInfo() {
-        System.out.println("Keyboard: " + name + " - " + (connected ? "Connected" : "Disconnected"));
+        if (connected)
+            System.out.println("Keyboard: " + name + " - Connected");
+        else
+            System.out.println("Keyboard: " + name + " - Disconnected");
     }
 }

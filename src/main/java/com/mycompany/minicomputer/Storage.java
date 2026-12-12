@@ -39,10 +39,6 @@ public abstract class Storage {
     public abstract int getWriteSpeed();
 
     public boolean storeData(int amount) {
-        return writeData(amount);
-    }
-
-    protected boolean reserveCapacity(int amount) {
         if (amount > 0 && amount <= getAvailableCapacity()) {
             usedCapacity = usedCapacity + amount;
             return true;
