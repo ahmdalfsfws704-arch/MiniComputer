@@ -80,7 +80,8 @@ public class Computer {
             return false;
         if (device.getName() == null || device.getName().trim().isEmpty())
             return false;
-        for (Connectable existing : devices) {
+        for (int i = 0; i < devices.size(); i++) {
+            Connectable existing = devices.get(i);
             if (existing.getName().equalsIgnoreCase(device.getName()))
                 return false;
         }
@@ -105,8 +106,10 @@ public class Computer {
         System.out.println("===== Connected Devices =====");
         if (devices.isEmpty())
             System.out.println("No devices connected.");
-        for (Connectable device : devices)
+        for (int i = 0; i < devices.size(); i++) {
+            Connectable device = devices.get(i);
             device.displayInfo();
+        }
     }
 
     public void displaySpecifications() {

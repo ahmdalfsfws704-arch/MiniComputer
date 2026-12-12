@@ -119,14 +119,6 @@ classDiagram
     }
     class MiniComputer {
         +main(String[] args) void$
-        -displayMenu() void$
-        -createCPU(Scanner input) CPU$
-        -createStorage(Scanner input) Storage$
-        -connectPeripheral(Scanner input, Computer pc) void$
-        -canUpgrade(Computer pc) boolean$
-        -readInt(Scanner input, String prompt) int$
-        -readPositiveInt(Scanner input, String prompt) int$
-        -readName(Scanner input, String prompt) String$
     }
     Computer o-- "1" CPU
     Computer o-- "1" Ram
